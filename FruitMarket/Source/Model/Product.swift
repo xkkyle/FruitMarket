@@ -5,13 +5,20 @@
 //  Created by KWON HYUKMIN on 5/14/26.
 //
 
+import SwiftUI
+
 struct Product {
+    let id : UUID = UUID()
     let name: String
     let imageName: String
     let price: Int
     let description: String
     var isFavorite: Bool = false
 }
+
+
+// JSONDecoder가 decode 함수 호출을 하려면 변환 대상 타입인 Product 타입이 Decodable 프로토콜을 채택해야 한다.
+extension Product: Decodable, Identifiable {}
 
 let productSamples: [Product] = [
     Product(
@@ -52,6 +59,4 @@ let productSamples: [Product] = [
         price: 2300,
         description: "타임스지 선정 10대 파워 푸드. 신이 내린 선물이라 불리는 블루베리예요."
     ),
-    
-    
 ]

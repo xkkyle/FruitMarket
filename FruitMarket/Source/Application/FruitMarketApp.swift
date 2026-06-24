@@ -11,7 +11,7 @@ import SwiftUI
 struct FruitMarketApp: App {
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            HomeView(store: Store())
         }
     }
 }
