@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct Product {
-    let id : UUID = UUID()
+    var id : String { name } // computed properties
     let name: String
     let imageName: String
     let price: Int

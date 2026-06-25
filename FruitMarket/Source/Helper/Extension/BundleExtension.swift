@@ -12,6 +12,7 @@ import SwiftUI
 
  이때 JSONDecoder의 decode 메서드를 사용하려면 변환 대상 타입이 반드시 Decodable 프로토콜을 준수해야 합니다. 따라서 JSON 데이터를 Product 타입으로 변환하려면 Product 구조체에 Decodable 프로토콜을 채택해야 합니다.
  */
+
 extension Bundle {
     func decode<T: Decodable>(filename: String, as type: T.Type) -> T {
         guard let url = self.url(forResource: filename, withExtension: nil) else {
@@ -29,4 +30,5 @@ extension Bundle {
         
         return decodedData
     }
+    
 }
